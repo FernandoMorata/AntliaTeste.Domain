@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36811.4 d17.14
+VisualStudioVersion = 17.14.36811.4
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AntliaTeste.Domain", "AntliaTeste.Domain\AntliaTeste.Domain.csproj", "{A820F06C-BFDA-47C0-BAA5-D05E7F775A5F}"
 EndProject
@@ -10,6 +10,11 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AntliaTeste.Infrastructure", "AntliaTeste.Infrastructure\AntliaTeste.Infrastructure.csproj", "{B36E5B1F-2B2B-4E5C-AD6C-9A5B2E269EE3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AntliaTeste.UI", "AntliaTeste.UI\AntliaTeste.UI.csproj", "{F3DEB203-6408-4FCC-94DC-564616E7FD29}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ScriptsDB", "ScriptsDB", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		..\..\ScriptsDB\Script.sql = ..\..\ScriptsDB\Script.sql
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
