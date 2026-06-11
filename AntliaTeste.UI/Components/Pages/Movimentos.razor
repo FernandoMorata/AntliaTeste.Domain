@@ -1,0 +1,354 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using System.Data
+@using AntliaTeste.Domain.Entities
+@using AntliaTeste.Business.Services
+@using AntliaTeste.Domain.Common
+@inject MovimentoManualService MovimentoService
+@inject IJSRuntime JS
+
+<PageTitle>Movimentos Manuais</PageTitle>
+
+<style>
+    /* Estilo Geral de Protótipo Manual */
+    .balsamiq-container {
+        font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", sans-serif;
+        color: #000000;
+        padding: 20px;
+        background-color: #ffffff;
+    }
+
+    .balsamiq-title {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    /* Painéis com fieldsets simulados */
+    .balsamiq-fieldset {
+        border: 2px solid #000000;
+        border-radius: 4px;
+        padding: 25px 20px 20px 20px;
+        margin-bottom: 25px;
+        position: relative;
+        background-color: #ffffff;
+    }
+
+    .form-fieldset {
+        margin-bottom: 0px;
+    }
+
+    .balsamiq-legend {
+        position: absolute;
+        top: -12px;
+        left: 15px;
+        background: #ffffff;
+        padding: 0 8px;
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    /* Linhas de Formulário */
+    .balsamiq-form-row {
+        display: flex;
+        gap: 40px; /* Espaço horizontal entre blocos da mesma linha */
+        margin-bottom: 15px;
+        align-items: center;
+    }
+
+    .balsamiq-form-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        /* CRUCIAL: Deixa todos os labels da esquerda com tamanho idêntico para alinhar verticalmente */
+        .balsamiq-form-group label {
+            font-weight: normal;
+            white-space: nowrap;
+            min-width: 65px;
+        }
+
+        /* Labels específicos da segunda coluna (Ano, Cosif) */
+        .balsamiq-form-group .label-secundario {
+            min-width: 45px;
+        }
+
+    /* Inputs e Selects Customizados */
+    .balsamiq-input {
+        border: 2px solid #000000 !important;
+        border-radius: 4px !important;
+        padding: 4px 8px !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        height: 34px;
+    }
+
+    /* Tamanhos exatos e idênticos */
+    .w-number {
+        width: 110px;
+    }
+    /* Tamanho idêntico para Mês, Ano e Valor */
+    .w-combo {
+        width: 200px;
+    }
+    /* Tamanho idêntico para os ComboBoxes */
+    .w-full {
+        width: 100%;
+    }
+
+    /* Área de Texto corrigida */
+    .balsamiq-textarea-group {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+        .balsamiq-textarea-group label {
+            min-width: 65px; /* Alinhado com o resto do formulário */
+            margin-top: 5px;
+        }
+
+    .balsamiq-textarea {
+        height: 150px !important; /* Altura fixa exigida */
+        resize: none !important; /* Remove a função de arrastar/redimensionar */
+    }
+
+    /* Botões estilo rascunho */
+    .balsamiq-btn-container {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .balsamiq-btn {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000 !important;
+        border-radius: 4px !important;
+        font-weight: bold !important;
+        padding: 4px 20px !important;
+        box-shadow: 2px 2px 0px #000000 !important;
+        transition: transform 0.1s;
+    }
+
+        .balsamiq-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px #000000 !important;
+        }
+
+    /* Tabela Customizada */
+    .balsamiq-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .balsamiq-table th, .balsamiq-table td {
+            border: 1px solid #000000 !important;
+            padding: 6px 10px !important;
+            text-align: left;
+            color: #000000 !important;
+        }
+
+        .balsamiq-table th {
+            background-color: #e0e0e0 !important;
+            font-weight: normal;
+        }
+
+        .balsamiq-table tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+</style>
+
+<div class="balsamiq-container">
+    <div class="balsamiq-title">Movimentos Manuais</div>
+
+    <div class="row mb-4">
+        <div class="col-xl-6 col-lg-7 col-md-9 col-12">
+            <div class="balsamiq-fieldset form-fieldset">
+                <div class="balsamiq-legend">Movimento</div>
+
+                <div class="row mb-3 align-items-center">
+                    <div class="col-6">
+                        <div class="balsamiq-form-group">
+                            <label>Mês:</label>
+                            <input type="number" class="balsamiq-input w-number" @bind="novoMovimento.DatMes" disabled="@camposDesabilitados" min="1" max="12" />
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="balsamiq-form-group">
+                            <label>Ano:</label>
+                            <input type="number" class="balsamiq-input w-number" @bind="novoMovimento.DatAno" disabled="@camposDesabilitados" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <div class="col-6">
+                        <div class="balsamiq-form-group">
+                            <label>Produto:</label>
+                            <select class="balsamiq-input w-combo" @onchange="OnProdutoMudou" disabled="@camposDesabilitados">
+                                <option value="">Selecione</option>
+                                @foreach (var prod in listaProdutos)
+                                {
+                                    <option value="@prod.CodProduto">@prod.DesDescricao</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="balsamiq-form-group">
+                            <label>Cosif:</label>
+                            <select class="balsamiq-input w-combo" @bind="novoMovimento.CodCosif" disabled="@camposDesabilitados">
+                                <option value="">Selecione</option>
+                                @foreach (var cosif in listaCosifs)
+                                {
+                                    <option value="@cosif.CodCosif">@cosif.CodCosif - (@cosif.CodClassificacao)</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 align-items-center">
+                    <div class="col-12">
+                        <div class="balsamiq-form-group">
+                            <label>Valor:</label>
+                            <input type="number" step="0.01" class="balsamiq-input w-number" @bind="novoMovimento.ValValor" disabled="@camposDesabilitados" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="balsamiq-textarea-group">
+                    <label>Descrição:</label>
+                    <textarea class="balsamiq-input balsamiq-textarea w-full" @bind="novoMovimento.DesDescricao" disabled="@camposDesabilitados"></textarea>
+                </div>
+
+                <div class="balsamiq-btn-container">
+                    <button class="balsamiq-btn" @onclick="LimparFormulario" disabled="@camposDesabilitados">Limpar</button>
+                    <button class="balsamiq-btn" @onclick="HabilitarNovoLancamento" disabled="@(!camposDesabilitados)">Novo</button>
+                    <button class="balsamiq-btn" @onclick="GravarMovimento" disabled="@camposDesabilitados">Incluir</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="balsamiq-fieldset">
+        <div class="balsamiq-legend">Lista</div>
+
+        <div class="table-responsive">
+            <table class="balsamiq-table">
+                <thead>
+                    <tr>
+                        <th>Mês</th>
+                        <th>Ano</th>
+                        <th>Código do Produto</th>
+                        <th>Descrição do Produto</th>
+                        <th>NR Lançamento</th>
+                        <th>Descrição</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (gridDados != null && gridDados.Rows.Count > 0)
+                    {
+                        @foreach (DataRow row in gridDados.Rows)
+                        {
+                            <tr>
+                                <td>@row["Mês"]</td>
+                                <td>@row["Ano"]</td>
+                                <td>@row["Código do Produto"]</td>
+                                <td>@row["Descrição do Produto"]</td>
+                                <td>@row["NR Lançamento"]</td>
+                                <td>@row["Descrição"]</td>
+                                <td>@string.Format("{0:C}", row["Valor"])</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: #666;">Nenhum movimento registrado.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private bool camposDesabilitados = true;
+    private MovimentoManual novoMovimento = new MovimentoManual();
+    private DataTable gridDados = new DataTable();
+    private IEnumerable<Produto> listaProdutos = new List<Produto>();
+    private IEnumerable<ProdutoCosif> listaCosifs = new List<ProdutoCosif>();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CarregarGridAsync();
+        listaProdutos = await MovimentoService.ObterProdutosAtivos();
+    }
+
+    private async Task CarregarGridAsync()
+    {
+        gridDados = await MovimentoService.ObterMovimentacao();
+    }
+
+    private async Task OnProdutoMudou(ChangeEventArgs e)
+    {
+        string prodSelecionado = e.Value?.ToString();
+        novoMovimento.CodProduto = prodSelecionado;
+
+        if (!string.IsNullOrEmpty(prodSelecionado))
+        {
+            listaCosifs = await MovimentoService.ObterProdutoCosif(prodSelecionado);
+        }
+        else
+        {
+            listaCosifs = new List<ProdutoCosif>();
+        }
+    }
+
+    private void HabilitarNovoLancamento()
+    {
+        camposDesabilitados = false;
+        novoMovimento = new MovimentoManual();
+    }
+
+    private void LimparFormulario()
+    {
+        novoMovimento = new MovimentoManual();
+        listaCosifs = new List<ProdutoCosif>();
+    }
+
+    private async Task GravarMovimento()
+    {
+        try
+        {
+
+            var resultado = await MovimentoService.ProcessarInclusaoMovimento(novoMovimento);
+
+            if (!resultado.EhValido)
+            {
+                await JS.InvokeVoidAsync("alert", resultado.Mensagem);
+                LimparFormulario();
+                camposDesabilitados = true;
+                return;
+            }
+            await CarregarGridAsync();
+            LimparFormulario();
+            camposDesabilitados = true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Erro inesperado: {ex.Message}");
+            await JS.InvokeVoidAsync("alert", "Ocorreu um erro inesperado ao salvar o registro.");
+        }
+    }
+}
