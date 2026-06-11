@@ -9,15 +9,15 @@ namespace AntliaTeste.Domain.Entities
     
     public class Produto
     {
-        public int DatMes { get; set; }                  // INT (Mês)
-        public int DatAno { get; set; }                  // INT (Ano)
-        public decimal NumLancamento { get; set; }       // NUMERIC(18,0)
-        public string CodProduto { get; set; }           // CHAR(4)
-        public string CodCosif { get; set; }             // CHAR(11)
-        public decimal ValValor { get; set; }            // NUMERIC(18,2)
-        public string DesDescricao { get; set; }         // VARCHAR(50)
-        public DateTime DatMovimento { get; set; }       // SMALLDATETIME
-        public string CodUsuario { get; set; }           // VARCHAR(15)
+        public int DatMes { get; set; }                  
+        public int DatAno { get; set; }                 
+        public decimal NumLancamento { get; set; }      
+        public string CodProduto { get; set; }          
+        public string CodCosif { get; set; }             
+        public decimal ValValor { get; set; }            
+        public string DesDescricao { get; set; }         
+        public DateTime DatMovimento { get; set; }      
+        public string CodUsuario { get; set; }           
     }
 
 }
